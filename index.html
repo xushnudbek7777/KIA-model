@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIA Zavodini - Rasmiy Diler</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <img src="./ee98654e91b7f3a50b7f012992f5771c-removebg-preview.png" alt="KIA Logo" class="logo">
+        <div class="nav-links" id="navLinks">
+            <a href="#models">Modellar</a>
+            <a href="#services">Xizmatlar</a>
+            <a href="#about">Biz haqimizda</a>
+            <a href="#contact">Aloqa</a>
+            <div class="auth-buttons">
+                <a href="#" class="auth-button login-btn" id="auth-btn-login">Kirish</a>
+                <a href="#" class="auth-button register-btn" id="auth-btn-register">Ro'yxatdan o'tish</a>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>KIA Zavodini - Rasmiy Diler</h1>
+        <p>Eng yangi KIA modellari va ajoyib shartlarda xarid qilish imkoniyati</p>
+        <a href="#models" class="cta-button">Modellarni ko'rish</a>
+    </section>
+
+    <!-- Models Section -->
+    <section class="models" id="models">
+        <div class="section-title">
+            <h2>KIA Modellari</h2>
+        </div>
+        <div class="models-grid" id="models-container">
+            <!-- Models will be loaded here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Aloqa</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Manzil</h3>
+                        <p>Toshkent shahar, Yunusobod tumani, Amir Temur shoh ko'chasi, 12-uy</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Telefon</h3>
+                        <a href="tel:+998712345678">+998 71 234 56 78</a>
+                        <a href="tel:+998901234567">+998 90 123 45 67</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Elektron pochta</h3>
+                        <a href="mailto:info@kiazavodini.uz">info@kiazavodini.uz</a>
+                        <a href="mailto:sales@kiazavodini.uz">sales@kiazavodini.uz</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Ish vaqti</h3>
+                        <p>Dushanba - Juma: 09:00 - 18:00</p>
+                        <p>Shanba - Yakshanba: 10:00 - 16:00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Xabar qoldiring</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Ismingiz</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Telefon raqamingiz</label>
+                        <input type="tel" id="contactPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Elektron pochtangiz</label>
+                        <input type="email" id="contactEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Xabaringiz</label>
+                        <textarea id="contactMessage" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Xabarni yuborish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 class="modal-title">Buyurtma qilish</h3>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="orderName">Ism</label>
+                    <input type="text" id="orderName" required>
+                </div>
+                <div class="form-group">
+                    <label for="orderPhone">Telefon raqam</label>
+                    <input type="tel" id="orderPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="orderModel">Model</label>
+                    <input type="text" id="orderModel" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="orderType">Buyurtma turi</label>
+                    <select id="orderType" required>
+                        <option value="">Tanlang</option>
+                        <option value="test">Test drive</option>
+                        <option value="purchase">Xarid qilish</option>
+                        <option value="consult">Konsultatsiya</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Buyurtma berish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Kirish</div>
+                <div class="auth-tab" data-tab="register">Ro'yxatdan o'tish</div>
+            </div>
+
+            <div class="auth-content active" id="login-content">
+                <h3 class="modal-title">Telefon raqam orqali kirish</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginPhone">Telefon raqam</label>
+                        <div class="phone-input">
+                            <select id="loginCountryCode">
+                                <option value="+998">+998 (UZB)</option>
+                                <option value="+7">+7 (RUS)</option>
+                                <option value="+1">+1 (USA)</option>
+                            </select>
+                            <input type="tel" id="loginPhone" placeholder="901234567" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Kodni olish</button>
+                </form>
+
+                <div id="otp-section" style="display: none;">
+                    <p style="margin: 1rem 0;">Telefoningizga yuborilgan kodni kiriting:</p>
+                    <div class="otp-group">
+                        <input type="text" maxlength="1" pattern="\d">
+                        <input type="text" maxlength="1" pattern="\d">
+                        <input type="text" maxlength="1" pattern="\d">
+                        <input type="text" maxlength="1" pattern="\d">
+                        <input type="text" maxlength="1" pattern="\d">
+                        <input type="text" maxlength="1" pattern="\d">
+                    </div>
+                    <button type="button" class="submit-btn" style="margin-top: 1.5rem;">Tasdiqlash</button>
+                </div>
+            </div>
+
+            <div class="auth-content" id="register-content">
+                <h3 class="modal-title">Ro'yxatdan o'tish</h3>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName">Ism</label>
+                        <input type="text" id="regName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">Telefon raqam</label>
+                        <div class="phone-input">
+                            <select id="regCountryCode">
+                                <option value="+998">+998 (UZB)</option>
+                                <option value="+7">+7 (RUS)</option>
+                                <option value="+1">+1 (USA)</option>
+                            </select>
+                            <input type="tel" id="regPhone" placeholder="901234567" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Elektron pochta (ixtiyoriy)</label>
+                        <input type="email" id="regEmail">
+                    </div>
+                    <button type="submit" class="submit-btn">Ro'yxatdan o'tish</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <img src="./ee98654e91b7f3a50b7f012992f5771c-removebg-preview.png" alt="KIA Logo" class="footer-logo">
+        <div class="footer-links">
+            <a href="#models">Modellar</a>
+            <a href="#services">Xizmatlar</a>
+            <a href="#about">Biz haqimizda</a>
+            <a href="#contact">Aloqa</a>
+            <a href="#" id="auth-btn-footer">Kirish</a>
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p class="copyright">© 2023 KIA Zavodini. Barcha huquqlar himoyalangan.</p>
+    </footer>
+    <script src="./script.js"></script>
+</body>
+</html>
